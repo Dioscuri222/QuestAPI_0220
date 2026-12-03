@@ -1,6 +1,8 @@
 package com.example.apidb.modeldata
 
 import com.example.apidb.viewmodel.DetailSiswa
+import com.example.apidb.viewmodel.UIStateSiswa
+import com.example.apidb.viewmodel.toDetailSiswa
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -21,4 +23,22 @@ data class DetailSiswa(
     val nama: String = "",
     val alamat: String = "",
     val telpon: String = "",
+)
+fun DetailSiswa.toDataSiswa(): DataSiswa = DataSiswa(
+    id = id,
+    nama = nama,
+    alamat = alamat,
+    telpon = telpon
+)
+
+fun DataSiswa.toUiStateSiswa(isEntryValid: Boolean = false): UIStateSiswa = UIStateSiswa(
+    detailSiswa = this.toDetailSiswa(),
+    isEntryValid = isEntryValid
+)
+
+fun DataSiswa.toDetailSiswa(): DetailSiswa = DetailSiswa(
+    id = id,
+    nama = nama,
+    alamat = alamat,
+    telpon = telpon
 )

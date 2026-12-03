@@ -7,7 +7,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.apidb.repositori.RepositoryDataSiswa
-import com.example.apidb.uicontroller.route.DestinasiDetail
+import com.example.apidb.uicontroller.route.DestinasiEdit
 import kotlinx.coroutines.launch
 import retrofit2.Response
 
@@ -15,7 +15,7 @@ class EditViewModel(savedStateHandle: SavedStateHandle, private val repositoryDa
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
         private set
 
-    private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
+    private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiEdit.itemIdArg])
 
     init {
         viewModelScope.launch {

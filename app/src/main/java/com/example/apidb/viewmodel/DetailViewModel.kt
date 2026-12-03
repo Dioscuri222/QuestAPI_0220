@@ -1,6 +1,7 @@
 @file:OptIn(InternalSerializationApi::class)
 package com.example.apidb.viewmodel
 
+import android.net.http.HttpException
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -10,6 +11,7 @@ import com.example.apidb.modeldata.DataSiswa
 import com.example.apidb.repositori.RepositoryDataSiswa
 import com.example.apidb.uicontroller.route.DestinasiDetail
 import kotlinx.serialization.InternalSerializationApi
+import okio.IOException
 
 sealed interface StatusUIDetail {
     data class Success(val satuSiswa: DataSiswa) : StatusUIDetail
@@ -30,8 +32,16 @@ class DetailViewModel(savedStateHandle: SavedStateHandle,private val repositoryD
         getSatuSiswa(){
             statusUIDetail = StatusUIDetail.Loading
             statusUIDetail = try {
-                StatusUIDetail
+                StatusUIDetail.Success(satuSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa))
+            }
+            catch (e: IOException){
+                StatusUIDetail.Error
+            }
+            catch (e: HttpException){
+                StatusUIDetail.Error
             }
         }
     }
+
+    
 }
